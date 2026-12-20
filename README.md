@@ -9,21 +9,23 @@ This repository does not install, synchronize, generate, or patch Skills. Git hi
 | Skill | Ownership | Source | Local changes |
 |---|---|---|---|
 | `project-bootstrap` | First-party | Local Magpie Skill collection | Added capability discovery, capability-first rules, first vertical slice, dependency utilization audit, and bootstrap failure conditions |
-| `sota` | Third-party | Local Magpie Skill collection | Added dependency capability handoff and subtraction-audit requirements |
-| `ponytail` | Third-party | Local Magpie Skill collection | Added reuse and deletion requirements for installed dependency capabilities, plus public-path verification |
-| `tdd` | Third-party | Local Magpie Skill collection | Clarified that public behavior tests may cover selected dependency capabilities through the production path, while tests remain implementation-independent |
-| `independent-commit-review` | Third-party | Local Magpie Skill collection | Separated production-path dependency bypass auditing from observable behavior testing |
-| `codebase-design` | Third-party | Local Magpie Skill collection | Snapshot only |
-| `codebase-audit` | Third-party | Local Magpie Skill collection | Snapshot only |
-| `e2e-verification` | Third-party | Local Magpie Skill collection | Snapshot only |
-| `feasibility-check` | Third-party | Local Magpie Skill collection | Snapshot only |
-| `system-migration` | Third-party | Local Magpie Skill collection | Snapshot only |
+| `sota` | First-party | Local Magpie Skill collection | Added dependency capability handoff and subtraction-audit requirements |
+| `ponytail` | Third-party | `dietrichgebert/ponytail` | Local snapshot with dependency reuse and public-path verification rules |
+| `tdd` | Third-party | `mattpocock/skills` | Local snapshot with public behavior testing and production-path rules |
+| `independent-commit-review` | First-party | Local Magpie Skill collection | Separated production-path dependency bypass auditing from observable behavior testing |
+| `codebase-design` | Third-party | `mattpocock/skills` | Local snapshot |
+| `codebase-audit` | First-party | Local Magpie Skill collection | Snapshot only |
+| `e2e-verification` | First-party | Local Magpie Skill collection | Snapshot only |
+| `feasibility-check` | First-party | Local Magpie Skill collection | Snapshot only |
+| `system-migration` | First-party | Local Magpie Skill collection | Snapshot only |
 
 ## Snapshot rule
 
 Each Skill appears once under `skills/<name>/` as a complete directory. Supporting files are retained with the Skill, including references, examples, test guidance, and agent metadata.
 
 For `tdd`, the snapshot includes `SKILL.md`, `tests.md`, `mocking.md`, and `agents/openai.yaml`.
+
+Third-party license texts are preserved in `THIRD_PARTY_LICENSES.md` and apply only to the listed Skill directories. The root `LICENSE` applies to first-party content only.
 
 ## Ownership boundary
 
