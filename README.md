@@ -33,7 +33,7 @@ Third-party directories retain their current local snapshot for archival purpose
 
 ## Magpie import
 
-Magpie 0.1.6649 can add Skills from GitHub, another Git repository, or a local folder. Configure a GitHub token with read access under `Settings › Network and sharing` before adding this private repository.
+Magpie 0.1.6649 can add Skills from GitHub, another Git repository, or a local folder. This repository is public and needs no token. For a private Skill repository, configure a GitHub token with read access under `Settings › Network and sharing`.
 
 In Library › Skills, add this repository and select the required directories under `skills/`. Magpie can install multiple selected Skill paths in one operation. Each selected Skill is a complete folder, so supporting files such as `tdd/tests.md`, `tdd/mocking.md`, and `tdd/agents/openai.yaml` stay with it.
 
