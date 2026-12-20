@@ -14,6 +14,10 @@ This repository does not install, synchronize, generate, or patch Skills. Git hi
 | `tdd` | Third-party | Local Magpie Skill collection | Clarified that public behavior tests may cover selected dependency capabilities through the production path, while tests remain implementation-independent |
 | `independent-commit-review` | Third-party | Local Magpie Skill collection | Separated production-path dependency bypass auditing from observable behavior testing |
 | `codebase-design` | Third-party | Local Magpie Skill collection | Snapshot only |
+| `codebase-audit` | Third-party | Local Magpie Skill collection | Snapshot only |
+| `e2e-verification` | Third-party | Local Magpie Skill collection | Snapshot only |
+| `feasibility-check` | Third-party | Local Magpie Skill collection | Snapshot only |
+| `system-migration` | Third-party | Local Magpie Skill collection | Snapshot only |
 
 ## Snapshot rule
 
