@@ -10,14 +10,13 @@ description: >-
   automatically whenever the user wants to design or build a substantive new
   feature, subsystem, architecture, or protocol, asks how to do something
   "best" / "SOTA" / "modern" / "properly", asks whether a mature library exists
-  instead of hand-rolling, or invokes /sota. Do NOT trigger for trivial
-  localized bugfixes, copy tweaks, or obvious one-file edits (use ponytail
-  directly), nor when fundamental viability is still unproven (run
-  feasibility-check first).
-argument-hint: "[feature, subsystem, protocol, or stack decision]"
+  instead of hand-rolling, or invokes /sota. Include fixes and handoffs that reopen a consequential
+  design decision. Skip routine edits. Check uncertain feasibility first.
 ---
 
 # SOTA Solution Research & Architecture Design
+
+Usage: `/sota [feature, subsystem, protocol, or stack decision]`
 
 Combine two qualities that usually pull apart: **be aggressive about adopting verified, contemporary SOTA approaches and mature ecosystems**, while staying **ruthless about minimal, clean implementation** (deep modules, zero over-defense, zero speculative scaffolding).
 
@@ -27,7 +26,7 @@ Combine two qualities that usually pull apart: **be aggressive about adopting ve
 
 - **Engage**: Non-trivial new features/subsystems, architecture or seam design, protocol/network/auth/concurrency/storage choices, library vs hand-roll decisions, or scale-sensitive paths.
 - **Route Upstream First**: If the core concept itself may hit a causal, perceptual, or platform impossibility, stop and run `/feasibility-check` before designing how to build it.
-- **Skip / Keep Lightweight**: Localized bugfixes, copy tweaks, or obvious edits following an established pattern — let `/ponytail` handle them directly.
+- **Skip / Keep Lightweight**: Use a direct implementation for routine edits. For a local fix or handoff, check whether it introduces or perpetuates a mechanism that needs a design decision.
 
 ---
 
@@ -53,17 +52,19 @@ LLM training data lags real ecosystems. Before recommending any pattern, API, or
 
 ### Step 3: Build vs Buy vs Stdlib + Subtraction Audit (`EVALUATE`)
 
+Describe the capability independently of the proposed implementation. Reuse verified selection evidence. Check higher-level operations and official adapters before composing primitives. Before accepting custom infrastructure, search the maintained ecosystem beyond the lockfile. Probe the constraint most likely to disqualify the leading option.
+
 The subtraction audit must list every existing parser, validator, error wrapper, service registry, lifecycle helper, retry loop, query layer, or protocol implementation that the selected dependency makes unnecessary. Each retained duplicate needs a documented semantic reason.
 Evaluate solutions strictly in this leverage order:
 1. **Delete / Simplify** — does a reframing eliminate the need altogether?
-2. **Existing Canonical Utility** — does the repo already solve this?
+2. **Existing Canonical Utility** — does the existing solution meet the full contract without duplicating an available capability?
 3. **Modern Runtime / Standard Library** — does the current runtime version already ship it cleanly?
 4. **Mature, Active, High-Quality Library** — for complex domains (parsers, codecs, protocols, crypto, scheduling, validation, accessible UI primitives), check the ecosystem using the scorecard in `references/evaluation-rubrics.md` (active maintenance, idiomatic contract/types, transitive footprint vs usage, lock-in/exit cost, license/security, >= 24h release cooldown + changelog).
 5. **Focused Custom Code** — justified when existing packages are unmaintained, semantically mismatched, or wildly disproportionate in footprint.
 - **Subtraction Audit**: Explicitly check what existing hand-rolled boilerplate, redundant UI panels, or overlapping dependencies can be **deleted** once the SOTA solution lands.
 
 ### Step 4: Compare Concisely & Commit (`CONTRACT`)
-1. **Weigh 2–3 genuinely distinct options** (never strawmen) across operational simplicity, scalability, failure modes, and exit cost — then **commit decisively to one recommended SOTA call** with plain-language *why* (unpack jargon). Do not bounce minor design details back to the user; escalate only real product trade-offs or irreversible boundaries.
+1. **Compare viable options when a real trade-off remains** across operational simplicity, scalability, failure modes, and exit cost — then **commit decisively to one recommended SOTA call** with plain-language *why* (unpack jargon). Do not bounce minor design details back to the user; escalate only real product trade-offs or irreversible boundaries.
 2. **Contract First & Deep Modules**:
    - Design small, high-leverage interfaces hiding internal complexity behind clean seams (avoid shallow pass-through layers; one adapter = hypothetical seam, two = real seam).
    - Model mutually exclusive lifecycles with explicit typed states/enums (no boolean/nullable soup) and consistent error semantics.
@@ -88,4 +89,4 @@ Keep design proposals scannable in one read:
 5. **Minimal Scope, Non-Goals & Verification Plan** (what is built, what is deliberately *not* pre-built, and how it is verified end-to-end)
 6. **Dependency Capability Handoff** (capability matrix, deletion/subtraction decisions, public vertical slice, evidence URLs or local source paths, and `UNVERIFIED` claims)
 
-The handoff is an input to `project-bootstrap`. It does not claim integration until production code and a public behavior test exercise the selected capability.
+Carry these findings into implementation, delegation and resumed work. Distinguish user constraints from provisional choices and track remaining callers after the first slice. It does not claim integration until production code and a public behavior test exercise the selected capability.

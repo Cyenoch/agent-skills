@@ -10,14 +10,15 @@ description: >-
   verification, and strict throwaway-spike hygiene to render a blunt
   GO / CONDITIONAL GO / PIVOT / NO-GO verdict. Trigger automatically whenever
   the user pitches a new project, mod, product idea, platform port, or
-  ambitious technical integration ("我想做一个…", "能不能做…", "先调研可行性",
-  "有没有硬伤/技术阻碍"), or invokes /feasibility-check. Do NOT trigger for
+  ambitious technical integration ("Can we build this?", "Check feasibility",
+  "What could prevent this from working?"), or invokes /feasibility-check. Do NOT trigger for
   routine bugfixes, small edits in an already-validated codebase, or when the
   user explicitly skips discovery and asks for implementation directly.
-argument-hint: "[idea, project pitch, or target system] [deep]"
 ---
 
 # Pre-Project Feasibility & First-Principles Falsification
+
+Usage: `/feasibility-check [idea, project pitch, or target system] [deep]`
 
 Before writing a single line of scaffolding — and **before even diving into source code or SDK docs** — rigorously test whether the core idea can actually work in reality.
 
@@ -86,7 +87,7 @@ Now — and ONLY now — touch code, docs, binaries, or live systems, strictly s
 3. **Fresh-Context Adversarial Check (For High-Stakes / Complex / `deep` Checks)**:
    - Long reasoning threads quietly turn assumptions into "facts." When stakes are high, the idea looks suspiciously smooth, or the user requests `deep`, spawn a **fresh-context adversarial subagent** using the template in [references/feasibility-walls.md](./references/feasibility-walls.md#fresh-context-adversarial-doubt-protocol-phase-3-optional): pass **ONLY the Idea + Intended Experience Contract — strip your own reasoning and conclusion** so it tries to disprove rather than agree.
    - Reconcile its findings honestly (`Actionable Blocker` / `Trade-off` / `Misread` / `Noise`) — never rubber-stamp and never engage in doubt theater.
-   - *(Runtime-agnostic by default via native subagents; **[仅 Orca 环境]**: for cross-model second opinions inside Orca, dispatch via `orca orchestration worker-start` only if the user wants it.)*
+   - *(Runtime-agnostic by default via native subagents; **[Orca only]**: for cross-model second opinions inside Orca, dispatch via `orca orchestration worker-start` only if the user wants it.)*
 4. **Throwaway Spike Hygiene (When Reading Alone Cannot Settle a Kill Shot)**:
    - Propose (or run if approved) the smallest disposable probe (<30 lines / single script / single command / in-memory / zero polish / zero tests) testing ONLY that single unknown — or a tiny interactive feel-test when the Kill Shot is human feel/latency.
    - Once it answers the question, bring the factual result back into the verdict and discard the throwaway code.

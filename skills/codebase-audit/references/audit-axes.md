@@ -54,6 +54,8 @@ Ask two first-principles questions: **"Should these pieces change together?"** a
 
 ## Axis 3: Missed SOTA Opportunities (Pragmatic, Not Trend-Chasing)
 
+For Axes 3 and 4, trace a public operation to the code that owns its hard cases. Check higher-level APIs in installed packages and maintained candidates beyond the manifest. Look for parallel state, inference from event order, and partial migrations where a dependency handles only a sample path. Report the removable responsibility, verified replacement, affected callers and any constraints that justify keeping local code. Avoid replacement recommendations based solely on package presence or popularity.
+
 Ground every suggestion in the repo's **actual language, runtime version, and problem domain**. Valid ONLY when adopting the modern SOTA approach demonstrably removes code, eliminates a bug class, or yields clear reliability/DX/performance wins:
 
 - [ ] **Native Runtime & Standard Library Capabilities**: Custom boilerplate or workarounds for features already provided natively by the repo's current runtime/stdlib version (modern concurrency/cancellation, native structured error/typing primitives, native crypto/URL/time/fs/test/Web APIs).

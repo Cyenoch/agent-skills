@@ -1,28 +1,16 @@
 ---
 name: codebase-audit
 description: >-
-  Conducts a rigorous, read-only codebase audit (whole repository, specified
-  paths/modules, or branch) — especially effective for quickly-built MVPs,
-  prototypes, or codebases drafted by weaker models — to uncover
-  high-conviction, evidence-backed issues across five unified axes:
-  (1) hasty architecture/module/convention flaws & deepening opportunities,
-  (2) real bugs, AI-hallucinated external contracts, cross-business conflicts,
-  and implicit state machine defects, (3) missed contemporary SOTA patterns or
-  runtime/stdlib capabilities, (4) fragile hand-rolled code replaceable by
-  verified active high-quality libraries (and bloated/stale deps), and
-  (5) dead, redundant, over-defensive, cargo-cult, or glue code and hollow
-  tests. Supports explicit scope targeting, focus filters, and self-planned
-  multi-agent parallel execution ("boost") for large codebases with mandatory
-  lead-agent verification. Use whenever asked to audit a repo or module,
-  review an early MVP/prototype for missed flaws or AI hallucinations, find
-  bugs/conflicts/implicit state machines, challenge hasty architecture or
-  missing conventions, spot missed SOTA or hand-rolled wheels, find dead/glue
-  code to delete, or invoked via /codebase-audit. Do NOT use for reviewing a
-  single commit or PR diff before merge (use independent-commit-review instead).
-argument-hint: "[scope/path|branch] [boost|no-boost] [focus:design|bugs|sota|libs|bloat]"
+  Audit a repository, branch or module for design flaws, business bugs, implicit
+  state, missed runtime and library capabilities, duplicate infrastructure,
+  dead code and hollow tests. Use for read-only codebase assessments, focused
+  audits and parallel boost mode. For a single change before merge use
+  independent-commit-review.
 ---
 
 # Codebase Audit (Multi-Axis · Scoped · Boost-Parallel)
+
+Usage: `/codebase-audit [scope/path|branch] [boost|no-boost] [focus:design|bugs|sota|libs|bloat]`
 
 Audit a repository — or any targeted slice — as an adversarial, pragmatic principal engineer who values **real bugs and AI hallucinations caught, hasty foundational choices challenged from first principles, root-cause structural simplifications ("one fix behind many symptoms"), modern SOTA leverage, and complexity deleted**, while rejecting theoretical nitpicks, over-defense, and trend-chasing cosmetics.
 
@@ -52,10 +40,10 @@ Parse natural-language instructions or hints before exploring:
   - Explicit path(s), package(s), module(s), or feature slice → audit deeply **plus** outbound/inbound callers and shared schemas outside the slice.
   - `branch` → changed files since merge-base + connected callers/entities (tag each finding `introduced` vs `pre-existing`).
   - Omitted → whole repository, **weighted by git-churn hotspots** (Scope before you scan: YAGNI — improving actively changing code pays compound interest).
-- **Focus** (optional): defaults to all 5 axes (`design`, `bugs`, `sota`, `libs`, `bloat`); narrow when the user specifies focus areas (e.g., "重点查隐式状态机和手写轮子").
+- **Focus** (optional): defaults to all 5 axes (`design`, `bugs`, `sota`, `libs`, `bloat`); narrow when the user specifies focus areas (e.g., "Focus on implicit state machines and hand-rolled infrastructure").
 - **Execution Mode (`standard` vs `boost`)**:
   - **`standard` (default for small/medium scopes, ~≤40 core files)**: Single-agent focused pass; skip subagent overhead.
-  - **`boost` (user requests `boost` / "多 agent 并行", OR large repo >~60–80 core files unless user says `no-boost`)**: Run Phase 2's self-planned parallel audit.
+  - **`boost` (user requests `boost` / "run agents in parallel", OR large repo >~60–80 core files unless user says `no-boost`)**: Run Phase 2's self-planned parallel audit.
 
 ---
 
@@ -96,7 +84,7 @@ Design a **disjoint, non-overlapping partition** before launching workers. Never
      - *Cross-Cutting Worker*: Cross-package seams, shared schemas/events/caches, multi-path rule drift, duplicate helpers across packages, and repo-wide SOTA / library audit (Axes 3, 4).
 2. **Dispatch mechanism (runtime-agnostic)**:
    - Use the host runtime's native read-only subagent tool (`invoke_subagent`, Explore subagents, or workflow fan-out).
-   - **[仅 Orca 环境]**: Only when explicitly running cross-model/cross-runtime workers inside an Orca-managed session, dispatch via `orca orchestration worker-start` per `orca skills get orchestration`; ignore this outside Orca.
+   - **[Orca only]**: Only when explicitly running cross-model/cross-runtime workers inside an Orca-managed session, dispatch via `orca orchestration worker-start` per `orca skills get orchestration`; ignore this outside Orca.
 3. **Mandatory Subagent Context Packet** (subagents do NOT inherit this skill or your recon):
    - **Absolute path** to `references/audit-axes.md` + exact assigned axis headings + `## Worker Finding Format` (require worker to confirm it read the file).
    - **Phase 1 Recon summary**: exact language/runtime versions, installed deps, assumed load, git hotspots, exact owned directory/module slice, and documented ADRs/tradeoffs to skip.
@@ -121,7 +109,7 @@ Subagents systematically over-report in four ways: **(1) by-design / ADR-settled
 
 ## Output Format
 
-Match the user's language (plain, direct prose; unpack technical jargon simply). Number findings sequentially (`1, 2, 3...`) across all sections so the user can say "修 1、3、6". Omit empty sections.
+Match the user's language (plain, direct prose; unpack technical jargon simply). Number findings sequentially (`1, 2, 3...`) across all sections so the user can say "Fix 1, 3 and 6". Omit empty sections.
 
 ```markdown
 # Codebase Audit Report

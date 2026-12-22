@@ -51,7 +51,7 @@ For every selected framework, platform, runtime facility, or major dependency:
 
 ### Capability-First Rule
 
-Before implementing a subsystem, search selected dependencies and the current runtime for an existing official capability. Use it when it covers the required contract. Do not hand-write a competing implementation for:
+Reuse verified selection findings. Check complete operations and official adapters in the runtime and selected dependencies. Before writing generic infrastructure, also check maintained packages outside the initial stack. Verify the leading capability against actual project constraints. Use the verified capability when it covers the required contract. Do not hand-write a competing implementation for:
 
 - command-line argument or option parsing
 - structured input validation and decoding

@@ -128,3 +128,10 @@ Keep or require tests **only** when they anchor to current observable behavior a
 | "Direct callers still compile and pass tests, so other features aren't affected" | Cross-business conflicts rarely break function signatures; they break indirect consumers sharing the same persisted state, status invariants, caches, events, or sibling workflows. |
 | "The new derived formula is clean and passes tests for normal cases" | Pure formulas silently break when an entity has orthogonal states (paused/suspended/locked/exempt), mid-period policy/rate changes, or historical cohorts that prior discrete records captured implicitly; always audit the full entity schema and surface unconfirmed cross-business policies. |
 | "Path B doesn't release the lock / clear the unique key like Path A does, so it's a symmetry bug" | Surface symmetry is NOT always a correctness requirement. Many one-way locks (retaining consumed external tx hashes, nonces, idempotency keys, or revoked tokens across manual override/settlement paths) are deliberate anti-replay / anti-double-spend invariants. Always run a counterfactual abuse test on your own proposed fix first; never demand releasing a safety lock without proving replay/double-spend is impossible. |
+
+## Implementation ownership
+
+- Trace the changed public caller to the operation doing the work. Check sibling paths and scope against the base. Distinguish a newly expanded duplicate from unrelated inherited debt.
+- Identify the competing implementation or inferred state and the maintenance obligation it creates. Check higher-level APIs, official adapters and viable maintained alternatives beyond installed packages. Cite the exact contract or source and version available to this project.
+- Test the alternative against inbound policies, lifecycle, compatibility, actual dependency cost and outbound consumers. Name what can safely be removed and what must remain. Respect demonstrated gaps and disproportionate costs.
+- Block only material, verified structural harm or a concrete integration breach. If fit is uncertain, report the missing evidence under unverified scope. Keep preferences non-blocking.

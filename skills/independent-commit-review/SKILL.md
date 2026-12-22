@@ -136,9 +136,10 @@ Treat both *missing real tests* and *bloated/meaningless tests* as real defects.
 
 Independent review must catch every real defect **without** degenerating into infinite review loops driven by over-defense, unreachable edge cases, or Round 2+ goalpost moving. Enforce all four convergence gates strictly:
 
-1. **Reachability, Plausibility & Counterfactual Fix-Safety Gate (Drop Unproven / Over-Defensive / Safety-Weakening Findings)**: Before any finding may enter `P0` or `P1`, prove all four — if any fails, **delete the finding entirely** (do not keep it as filler):
+1. **Reachability, Plausibility & Counterfactual Fix-Safety Gate (Drop Unproven / Over-Defensive / Safety-Weakening Findings)**: For every blocker prove entry path, context and fix safety. For the impact requirement use the applicable evidence below. Drop unsupported findings.
    - **Concrete Entry Path**: Name the real caller, untrusted boundary, config, or failure sequence that reaches the line. If an upstream boundary, caller contract, or type invariant already prevents the state, it is over-defense — drop it. Never demand redundant internal checks, speculative fallbacks, or ceremonial tests.
-   - **Realistic Trigger & Failure**: Specify the concrete input/sequence and observable breakage (crash, wrong result, deadlock, data loss, security bypass, broken external contract) that can plausibly happen under the system's real threat model and expected load. Drop convoluted, far-fetched failure chains and "what if someone misuses this internal helper someday?" worries.
+   - **Behavioral impact (P0/P1)**: Specify the concrete input/sequence and observable breakage (crash, wrong result, deadlock, data loss, security bypass, broken external contract) that can plausibly happen under the system's real threat model and expected load. Drop convoluted, far-fetched failure chains and "what if someone misuses this internal helper someday?" worries.
+   - **Structural impact (P1 only)**: For a material duplication, integration bypass or fragile mechanism introduced or materially extended by the change, follow the [ownership checks](./references/deep-checklists.md#implementation-ownership). Show the actual redundant responsibility, violated integration requirement or reliance on undocumented behavior, and a verified safe alternative. This evidence can establish impact even with passing tests. A missing rationale alone, a smaller diff or a library preference cannot block.
    - **Confirmed Against Context**: Re-read callers, guards, and tests to confirm the issue is real and not already handled.
    - **Counterfactual Fix-Safety Check (No Breaking Safety Invariants for "Symmetry")**: Ask what breaks *if the author applies your proposed fix*. Whenever flagging an un-released lock/reservation/uniqueness key, asymmetric override/settlement path, or strict terminal guard, explicitly test whether releasing/symmetrizing it would reopen replay, double-spend, duplicate-fulfillment, or monotonic-invariant bypass. If the asymmetry protects a real safety invariant, **it is NOT a P0/P1 bug** — drop it (at most suggest a 1-line "why" comment as a non-blocking `P2` if genuinely surprising to readers). If intent is genuinely ambiguous, surface it as a question / `ESCALATE` rather than prescribing a fix that disables a guard.
 2. **Round-Scoped Convergence (Round 1 Full Audit vs Round 2+ Delta Lock)**:
@@ -173,7 +174,7 @@ Use this exact output template (omit empty severity sections):
    - **Minimal Fix**: <smallest concrete change or structural move that solves the root cause>
 
 ## P1 · Substantive Shortcuts, Gaps, Compromises & Structural Regressions
-...
+1. **Finding and changed site** · <entry path, verified impact, evidence, constraints and minimal safe fix>
 
 ## P2 · Test Reality, Scale & Lean Improvements
 ...

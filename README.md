@@ -4,22 +4,27 @@ This repository stores complete Skill snapshots. Magpie on the local computer is
 
 This repository does not install, synchronize, generate, or patch Skills. Git history records changes between snapshots.
 
+The [general instructions](instructions/general.md) and [code quality rules](instructions/code-quality.md) back up Magpie's two shared instruction sets without generated memory. The [selection replay](evals/selection.md) provides offline scenarios for comparing revisions.
+
 ## Stored Skills
 
 | Skill | Ownership | Source | Local changes |
 |---|---|---|---|
 | `project-bootstrap` | First-party | Local Magpie Skill collection | Added capability discovery, capability-first rules, first vertical slice, dependency utilization audit, and bootstrap failure conditions |
-| `sota` | First-party | Local Magpie Skill collection | Added dependency capability handoff and subtraction-audit requirements |
+| `solution-selection` | First-party | Local Magpie Skill collection | Checks capability ownership, reuse and evidence for custom implementations |
+| `sota` | First-party | Local Magpie Skill collection | Covers candidate discovery, capability handoff and removal of redundant implementations |
 | `ponytail` | Third-party | `dietrichgebert/ponytail` | Local snapshot with dependency reuse and public-path verification rules |
 | `tdd` | Third-party | `mattpocock/skills` | Local snapshot with public behavior testing and production-path rules |
-| `independent-commit-review` | First-party | Local Magpie Skill collection | Separated production-path dependency bypass auditing from observable behavior testing |
+| `independent-commit-review` | First-party | Local Magpie Skill collection | Defines proof requirements for behavioral and structural blockers |
 | `codebase-design` | Third-party | `mattpocock/skills` | Local snapshot |
-| `codebase-audit` | First-party | Local Magpie Skill collection | Snapshot only |
+| `codebase-audit` | First-party | Local Magpie Skill collection | Traces duplicated responsibilities and partial migrations |
 | `e2e-verification` | First-party | Local Magpie Skill collection | Snapshot only |
 | `feasibility-check` | First-party | Local Magpie Skill collection | Snapshot only |
 | `system-migration` | First-party | Local Magpie Skill collection | Snapshot only |
 
 ## Snapshot rule
+
+Write first-party Skills in English, including examples, prompts and supporting references.
 
 Each Skill appears once under `skills/<name>/` as a complete directory. Supporting files are retained with the Skill, including references, examples, test guidance, and agent metadata.
 
