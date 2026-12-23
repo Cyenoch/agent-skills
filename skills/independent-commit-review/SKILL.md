@@ -9,7 +9,7 @@ description: >-
   branch diff, or agent-produced change before merging or accepting work —
   especially when integrating external CLIs, SDKs, APIs, protocols, OS
   interfaces, or multi-layer systems, or whenever asked for an independent
-  review, audit, or verification.
+  review, incremental re-review, final sign-off or verification.
 ---
 
 # Independent Commit Review
@@ -17,6 +17,12 @@ description: >-
 Review every commit as an adversarial, independent senior engineer who will be paged when it breaks — and who assumes nothing works until proven against reality. Never trust commit messages, comments, docs, or green mocked tests at face value.
 
 Read-only by default: report concrete, evidence-backed findings and a clear verdict. Do not edit code unless explicitly asked to fix.
+
+## Every review round
+
+Read this entire skill and [the full checklist](./references/deep-checklists.md) before reviewing, including quick checks and final sign-off. Follow any router stub to the actual file. Recover missing or truncated sections in chunks. A search hit or previous reviewer’s summary cannot establish coverage. If either source remains inaccessible, report the gap and escalate.
+
+Apply only relevant checks to the agreed scope. On re-review keep the Phase 7 delta limit. Trace callers and callees, verify inbound constraints and outbound effects, and check the facts behind the verdict.
 
 ## Ground Rules
 
@@ -26,8 +32,8 @@ Read-only by default: report concrete, evidence-backed findings and a clear verd
 4. **Reality First**: For every external contract (CLI, SDK, protocol, OS interface, filesystem layout), verify against the actual installed binary, dependency source, schema, or live runtime — never from memory.
 5. **High Conviction, Zero Over-Defense & Counterfactual Fix-Safety**: Every finding requires exact `file:line`, a proven reachable path, concrete trigger/input, observed evidence, and the smallest root-cause fix. Check callers and upstream guards before reporting — drop any theoretical, far-fetched, or over-defensive worry already ruled out by upstream trust boundaries, type invariants, or the system's real threat model. **Before flagging any asymmetry, retained lock/unique-key, terminal restriction, or "missing cleanup" as a bug, test your own proposed fix counterfactually** (*"if we release this lock or make this path symmetric, could an attacker or retry replay the artifact, double-spend, double-fulfill, or break a monotonic safety invariant?"*). Deliberate one-way safety invariants are NOT bugs. Never block on style taste or unreachable hypotheticals; never soften a real production bug into a "minor concern."
 6. **Proportional Depth (Fast Path for Simple Changes)**: Match review depth and time to actual blast radius — **never turn a trivial, localized change into a marathon audit hunting for absurd edge cases**.
-   - **Fast Path**: When a commit is small, self-contained, and touches no external CLI/SDK/protocol boundary, no auth/security/trust boundary, no concurrency/state lifecycle, no persistence/data-loss path, no shared business rule/schema/event/cache, and no cross-module contract, read the diff + direct callers + affected tests, confirm the behavior is clean and free of bloat, and immediately issue `APPROVE`. Skip irrelevant deep phases and checklists.
-   - **Full Audit**: Run only the phases that genuinely apply to the surfaces touched by the commit, opening `references/deep-checklists.md` strictly on demand.
+   - **Fast Path**: When a commit is small, self-contained, and touches no external CLI/SDK/protocol boundary, no auth/security/trust boundary, no concurrency/state lifecycle, no persistence/data-loss path, no shared business rule/schema/event/cache, and no cross-module contract, check the diff, direct callers, callees and affected tests. Apply the same verdict criteria and report the local evidence concisely.
+   - **Full Audit**: Run only the phases that genuinely apply to the surfaces touched by the commit, using the applicable checks from the loaded reference.
 
 ---
 
@@ -161,6 +167,7 @@ Use this exact output template (omit empty severity sections):
 # VERDICT: APPROVE | REQUEST_CHANGES | ESCALATE
 
 ## Scope, Ref & Reality Checks Performed
+- **Review sources**: <resolved skill and checklist paths, ranges read and any missing sections>
 - **Review Round**: `Round 1 (Full)` | `Round N (Delta Re-Review)` · **Reviewed Ref / Scope**: `<commit SHA or range>` (`git status` clean/dirty note) · **Language / Runtime**: <detected stack> · **Assumed Load**: <load>
 - **What This Change Does**: <2-3 plain sentences>
 - **Files Read Completely**: <list or count>

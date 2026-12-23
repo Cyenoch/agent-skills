@@ -12,7 +12,8 @@
 - **UI 与文案 Less is more**（`/impeccable`）：结构与状态自解释，同一信息不重复展示，不常驻解释或道歉废话。
 
 ## 2. 独立审核与会话编排
-- **Per-commit 独立审核（禁自审）**：实施与审核分属独立会话，每个提交均须由独立 Agent 审核，默认必调 `/independent-commit-review`；按场景叠加 `/find-bugs`（安全/资金/并发）或 `/thermo-nuclear-code-quality-review`（怀疑架构走偏）。
+- **Per-commit 独立审核（禁自审）**：实施与审核分属独立会话，每个提交均须由独立 Agent 审核，代码、diff、PR 的首审、增量复审和最终签核均必调 `/independent-commit-review`；按场景叠加 `/find-bugs`（安全/资金/并发）或 `/thermo-nuclear-code-quality-review`（怀疑架构走偏）。
+- **每轮派审与验收**：派工必须明确要求完整读取并遵循 `independent-commit-review/SKILL.md` 正文及同目录 `references/deep-checklists.md`，双向追踪调用与业务约束、核实事实，输出 `VERDICT: APPROVE | REQUEST_CHANGES | ESCALATE`。遇路由提示追到源文件，截断则分段读完。主会话核对两份读取证据、审核范围和结论，缺项由独审补齐后再放行。复审只缩小代码范围。
 - **会话编排**：AI 会话统一用 Rex（`rex` CLI）管理——创建会话/标签页、分屏、发送输入与读取终端输出；具体命令以本机已安装的 `rex` skill 为准。
 
 ## 3. 按需工作流路由（Skills 渐进式披露）

@@ -1,6 +1,6 @@
-# Deep Review Checklists (On-Demand Reference)
+# Deep Review Checklists
 
-Read only the sections relevant to the commit under review.
+Read the entire checklist each round. Apply the checks relevant to the reviewed change and the current round.
 
 ---
 
